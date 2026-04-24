@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Banking App</title>
+
+  <!-- CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .balance {
+      font-size: 24px;
+      margin: 15px 0;
+      color: green;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .add-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .withdraw-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    input {
+      padding: 8px;
+      width: 80%;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-size: 14px;
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💳 Banking App</h1>
+
+  <div class="balance">Balance: ₹<span id="balance">0</span></div>
+
+  <!-- Add Money -->
+  <h3>Add Money</h3>
+  <button class="add-btn" onclick="addMoney(1000)">+₹1000</button>
+  <button class="add-btn" onclick="addMoney(500)">+₹500</button>
+  <button class="add-btn" onclick="addMoney(2000)">+₹2000</button>
+
+  <!-- Withdraw -->
+  <h3>Withdraw Money</h3>
+  <input type="number" id="withdrawAmount" placeholder="Enter amount">
+  <br>
+  <button class="withdraw-btn" onclick="withdrawMoney()">Withdraw</button>
+
+  <div class="message" id="message"></div>
+</div>
+
+<!-- JavaScript -->
+<script>
+  let balance = 0;
+
+  function updateBalance() {
+    document.getElementById("balance").innerText = balance;
+  }
+
+  function addMoney(amount) {
+    balance += amount;
+    updateBalance();
+    document.getElementById("message").innerText = "Money added successfully!";
+  }
+
+  function withdrawMoney() {
+    let amount = parseInt(document.getElementById("withdrawAmount").value);
+
+    if (isNaN(amount) || amount <= 0) {
+      document.getElementById("message").innerText = "Enter valid amount!";
+      return;
+    }
+
+    if (amount > balance) {
+      document.getElementById("message").innerText = "Insufficient balance!";
+      return;
+    }
+
+    balance -= amount;
+    updateBalance();
+    document.getElementById("message").innerText = "Withdrawal successful!";
+  }
+</script>
+
+</body>
+</html>
